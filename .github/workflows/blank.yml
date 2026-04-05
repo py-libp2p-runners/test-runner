@@ -1,0 +1,19 @@
+name: Test EC2 Runner
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, linux, ec2]
+    steps:
+      - name: Check runner
+        run: echo "Running on EC2 in eu-north-1"
+
+      - name: Check hostname
+        run: hostname
+
+      - name: Check Docker
+        run: docker --version
